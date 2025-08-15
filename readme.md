@@ -118,8 +118,5 @@ bash
 Copiar código
 npm start
 Open in your browser:
-
-arduino
-Copiar código
 http://localhost:3000
 Open another browser window (or incognito mode), join the same room, and select different languages to test live translation.
