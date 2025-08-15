@@ -1,0 +1,56 @@
+<!-- para ejecutar
+ cd traductor/server
+ npm install
+ 
+ npm start-->
+
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Chat 2 Personas</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <main class="card">
+    <section id="join">
+      <h1>Entrar a sala</h1>
+      <form id="joinForm" class="grid" novalidate>
+        <label>Nombre <input id="name" required/></label>
+        <label>Sala <input id="room" required placeholder="sala-001"/></label>
+        <label>Escribo en
+          <select id="writeLang"></select>
+        </label>
+        <label>Leo en
+          <select id="readLang"></select>
+        </label>
+        <button class="primary" type="button" id="joinBtn">Entrar</button>
+      </form>
+      <p class="hint">Sala de 2. Cada uno elige su idioma de escritura y lectura.</p>
+    </section>
+
+    <section id="chat" class="hidden">
+      <header class="row">
+        <div>
+          <h2 id="roomTitle"></h2>
+          <small id="meInfo"></small>
+        </div>
+        <div class="row">
+          <label>Escribo en <select id="writeLangLive"></select></label>
+          <label>Leo en <select id="readLangLive"></select></label>
+          <button id="savePrefs">Guardar</button>
+        </div>
+      </header>
+      <ul id="messages" class="messages"></ul>
+      <form id="sendForm" class="row" novalidate>
+        <input id="msgInput" placeholder="Escribe..." autocomplete="off"/>
+        <button class="primary" type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
